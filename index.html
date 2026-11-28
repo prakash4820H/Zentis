@@ -1,9 +1,474 @@
 <!DOCTYPE html>
-<html>
-<head><title>MyoMap — Visual Workout Logger</title></head>
-<body style="background:#09090B;color:#FAFAF9;font-family:sans-serif;padding:40px;">
-  <h1>MyoMap</h1>
-  <p>Offline-first visual gym & workout logger for Android and iOS.</p>
-  <p>Support: pinnintijayaprakash2003@gmail.com</p>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zentis — the gym log that shows you what you trained</title>
+<meta name="description" content="Zentis is an offline-first workout logger for Android and iOS. Log every set, see it on a 2.5D muscle map, and keep your whole history on your phone.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#09090B">
+<meta property="og:title" content="Zentis — the gym log that shows you what you trained">
+<meta property="og:description" content="Offline-first workout logging for Android and iOS. A 2.5D muscle map, a 12-session path, and every set kept on your phone.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #09090B;
+    --surface: #101012;
+    --surface-2: #15151a;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-soft: rgba(255, 255, 255, 0.05);
+    --ink: #FAFAF9;
+    --muted: #A1A1AA;
+    --brand: #10B981;
+    --brand-light: #34D399;
+    --brand-dark: #059669;
+    --brand-soft: rgba(16, 185, 129, 0.12);
+    --radius: 20px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Inter, "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--brand-light); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+  .eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 18px;
+  }
+  .eyebrow em { color: var(--brand); font-style: normal; }
+
+  /* ---------------------------------------------------------------- header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(14px);
+    background: rgba(9, 9, 11, 0.72);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 72px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 700; letter-spacing: -0.01em; font-size: 19px; }
+  .brand:hover { text-decoration: none; }
+  .brand img { width: 36px; height: 36px; border-radius: 10px; display: block; }
+  .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 500; }
+  .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--ink); text-decoration: none; }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  /* ------------------------------------------------------------------ hero */
+  .hero { position: relative; overflow: hidden; padding: 84px 0 40px; }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: -30% 20% auto 20%;
+    height: 620px;
+    background: radial-gradient(closest-side, rgba(16, 185, 129, 0.20), rgba(16, 185, 129, 0) 70%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .hero h1 {
+    margin: 0 0 22px;
+    font-size: clamp(38px, 5.4vw, 62px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+  }
+  .hero h1 span {
+    background: linear-gradient(160deg, var(--brand-light), var(--brand-dark));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p.lede { margin: 0 0 32px; font-size: 18px; color: var(--muted); max-width: 34ch; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+    border: 1px solid transparent;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn-primary { background: linear-gradient(150deg, var(--brand-light), var(--brand-dark)); color: #04140D; box-shadow: 0 12px 34px rgba(16, 185, 129, 0.22); }
+  .btn-ghost { border-color: var(--line); color: var(--ink); background: rgba(255, 255, 255, 0.02); }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.05); }
+  .hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    margin: 34px 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .hero-facts li { display: flex; align-items: center; gap: 8px; }
+  .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--brand); }
+
+  /* ----------------------------------------------------------------- phone */
+  .phone {
+    width: 100%;
+    max-width: 288px;
+    margin: 0 auto;
+    padding: 9px;
+    border-radius: 38px;
+    background: linear-gradient(180deg, #1c1c21, #101013);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.6);
+  }
+  .phone img { display: block; width: 100%; height: auto; border-radius: 30px; }
+  .phone-hero { max-width: 316px; transform: rotate(-1.2deg); }
+
+  /* --------------------------------------------------------------- section */
+  section { padding: 88px 0; }
+  .section-head { max-width: 620px; margin-bottom: 52px; }
+  h2 {
+    margin: 0 0 16px;
+    font-size: clamp(28px, 3.4vw, 40px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+  .section-head p { margin: 0; color: var(--muted); font-size: 17px; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
+  .card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.012));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px 24px;
+  }
+  .card h3 { margin: 18px 0 8px; font-size: 17px; letter-spacing: -0.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .icon-tile {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--brand-soft);
+    border: 1px solid rgba(16, 185, 129, 0.22);
+    color: var(--brand-light);
+  }
+  .icon-tile svg { width: 21px; height: 21px; }
+
+  /* ----------------------------------------------------------- split rows */
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
+  }
+  .split.flip .split-art { order: -1; }
+  @media (max-width: 860px) {
+    .hero-grid, .split { grid-template-columns: 1fr; gap: 44px; }
+    .split.flip .split-art { order: 0; }
+    .hero p.lede { max-width: none; }
+    .phone-hero { transform: none; }
+  }
+  .split h2 { font-size: clamp(26px, 3vw, 36px); }
+  .split p { color: var(--muted); margin: 0 0 26px; }
+  .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .ticks li { display: flex; gap: 12px; font-size: 15px; color: #D4D4D8; }
+  .ticks svg { flex: none; width: 20px; height: 20px; margin-top: 3px; color: var(--brand); }
+  .split-art { display: flex; justify-content: center; }
+
+  .tint {
+    background:
+      radial-gradient(60% 60% at 50% 0%, rgba(16, 185, 129, 0.08), rgba(16, 185, 129, 0) 70%),
+      var(--bg);
+    border-top: 1px solid var(--line-soft);
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  /* ---------------------------------------------------------------- plans */
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 860px) { .plans { grid-template-columns: 1fr; } }
+  .plan {
+    position: relative;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    background: var(--surface);
+  }
+  .plan.featured { border-color: rgba(16, 185, 129, 0.42); background: linear-gradient(180deg, rgba(16, 185, 129, 0.10), rgba(16, 185, 129, 0.02)); }
+  .plan .tag {
+    position: absolute;
+    top: -11px;
+    left: 24px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--brand);
+    color: #04140D;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .plan h3 { margin: 0 0 6px; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .price { font-size: 34px; font-weight: 700; letter-spacing: -0.03em; }
+  .price small { font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .plan p { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+  .plan-note { margin: 24px 0 0; font-size: 13px; color: #71717A; }
+
+  /* ------------------------------------------------------------------ faq */
+  details {
+    border-bottom: 1px solid var(--line-soft);
+    padding: 20px 0;
+  }
+  details summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "+"; color: var(--brand); font-weight: 400; font-size: 20px; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { margin: 12px 0 0; color: var(--muted); font-size: 15px; max-width: 68ch; }
+
+  /* --------------------------------------------------------------- footer */
+  footer { border-top: 1px solid var(--line-soft); padding: 44px 0; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; font-size: 14px; color: var(--muted); }
+  .foot .brand { font-size: 16px; }
+  .foot .brand img { width: 28px; height: 28px; border-radius: 8px; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 22px; }
+  .foot-links a { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="icon.png" alt="">Zentis</a>
+    <nav class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#path">Your path</a>
+      <a href="#pro">Pro</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Offline-first workout log <em>·</em> Android &amp; iOS</p>
+        <h1>Log the lift.<br><span>See the muscle.</span></h1>
+        <p class="lede">Zentis keeps every set on your phone and paints it onto a 2.5D body map — so you always know what you trained, what is still recovering, and what to hit next.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:pinnintijayaprakash2003@gmail.com?subject=Zentis%20build">Ask for a build</a>
+          <a class="btn btn-ghost" href="privacy.html">Read the privacy policy</a>
+        </div>
+        <ul class="hero-facts">
+          <li><span class="dot"></span>88 lifts</li>
+          <li><span class="dot"></span>7-day free trial</li>
+          <li><span class="dot"></span>No ads, no analytics</li>
+        </ul>
+      </div>
+      <div class="split-art">
+        <div class="phone phone-hero"><img src="shots/home.png" width="640" height="1249" alt="The Zentis home screen: front and back muscle map, today's session and streak"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What is inside</p>
+        <h2>One screen for the whole session</h2>
+        <p>Tap the muscle you came to train, pick a lift, log the set. The rest timer, the streak and the history update themselves.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="4.5" r="2.2"/><path d="M12 7v6m0 0-3.5 7m3.5-7 3.5 7M5.5 10.5 12 9l6.5 1.5"/></svg>
+          </div>
+          <h3>2.5D muscle map</h3>
+          <p>Front and back figures split into muscles. Tap one to see its lifts, or switch to recovery and train around what is still sore.</p>
+        </div>
+        <div class="card">
+          <div class="icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2.6" y="10.4" width="18.8" height="3.2" rx="1.6"/><rect x="5.6" y="6.4" width="2.8" height="11.2" rx="1.4"/><rect x="15.6" y="6.4" width="2.8" height="11.2" rx="1.4"/></svg>
+          </div>
+          <h3>Per-set logging</h3>
+          <p>Weight, reps, warm-ups and bodyweight lifts, with a searchable library of 88 exercises and a rest timer that keeps counting with the screen off.</p>
+        </div>
+        <div class="card">
+          <div class="icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.2" y="5" width="17.6" height="16" rx="2.4"/><path d="M3.2 10h17.6M8 3v4m8-4v4"/></svg>
+          </div>
+          <h3>Calendar and streak</h3>
+          <p>Every session lands on a heat calendar. Weekly streaks track how often you actually showed up, not how long you stayed.</p>
+        </div>
+        <div class="card">
+          <div class="icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0-11 4.2 4.2M12 4 7.8 8.2M4 15v3.4A1.6 1.6 0 0 0 5.6 20h12.8a1.6 1.6 0 0 0 1.6-1.6V15"/></svg>
+          </div>
+          <h3>Share cards</h3>
+          <p>A 1080×1920 story card of the session — volume, PRs, the muscles you hit — drawn on the phone. Nothing is uploaded to make it.</p>
+        </div>
+        <div class="card">
+          <div class="icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6.5h16M4 12h16M4 17.5h9"/></svg>
+          </div>
+          <h3>History and PRs</h3>
+          <p>Session by session, lift by lift. Records, best sets relative to your bodyweight, and charts that go back to your first workout.</p>
+        </div>
+        <div class="card">
+          <div class="icon-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10a2 2 0 0 1 2 2v15l-7-3.6-7 3.6v-15a2 2 0 0 1 2-2Z"/></svg>
+          </div>
+          <h3>Templates that fill a session</h3>
+          <p>Push, pull, legs, upper and full body splits load a ready workout in one tap — then you log against it and keep the history.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="path" class="tint">
+    <div class="wrap split">
+      <div class="split-art">
+        <div class="phone"><img src="shots/path.png" width="640" height="1249" alt="The Zentis foundation path: twelve sessions chained one after another, the first unlocked"></div>
+      </div>
+      <div>
+        <p class="eyebrow">Your path</p>
+        <h2>A plan, not an empty page</h2>
+        <p>A new lifter does not need a spreadsheet. Zentis opens with a 12-session Foundation — push and squat, pull and hinge, full-body volume — chained in order, so the next workout is already decided.</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>Twelve sessions that unlock as you finish them; the first three are free.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>XP and ranks that move when you train, not when you tap through menus.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>A weekly target you set yourself, and a streak bar that shows it.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split flip">
+      <div>
+        <p class="eyebrow">Where your data lives</p>
+        <h2>On your phone, not our server</h2>
+        <p>Zentis was built to work in a basement gym with no signal. Workouts live in a database on the device, and the only network calls are the ones that need to be: signing in, and talking to the app store about your subscription.</p>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>Log sets, run the rest timer and read history with zero connectivity.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>Back the whole log up to a JSON file, or export your sets as CSV, whenever you want.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>No analytics SDKs, no ad networks, no tracking pixels anywhere in the app.</li>
+        </ul>
+        <p style="margin-top:26px"><a href="privacy.html">What sign-in and the store do collect →</a></p>
+      </div>
+      <div class="split-art">
+        <div class="phone"><img src="shots/summary.png" width="640" height="1249" alt="A finished Zentis session: total volume, sets, exercises, time, a PR and the trained muscle lit up on the body map"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pro" class="tint">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Zentis Pro</p>
+        <h2>Free to log forever. Pro for the map and the plan.</h2>
+        <p>Logging, the exercise library, history, the calendar and share cards stay free. Pro adds the recovery heatmap, the routine templates and the rest of the foundation path — starting with a 7-day free trial.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3>Monthly</h3>
+          <div class="price">$2.99 <small>/ month</small></div>
+          <p>Cancel anytime, from the store.</p>
+        </div>
+        <div class="plan featured">
+          <span class="tag">7-day free trial</span>
+          <h3>Yearly</h3>
+          <div class="price">$14.99 <small>/ year</small></div>
+          <p>Cheapest per month, billed once a year. The free week runs before the first charge.</p>
+        </div>
+        <div class="plan">
+          <h3>Lifetime</h3>
+          <div class="price">$29.99 <small>once</small></div>
+          <p>One payment, every future feature.</p>
+        </div>
+      </div>
+      <p class="plan-note">The app shows the live price and currency from Google Play or the App Store; the trial appears when the store offers one on your account.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2>The short answers</h2>
+      </div>
+      <details>
+        <summary>Does it work without a signal?</summary>
+        <p>Yes. Logging, the rest timer, the calendar and your history all run against a database on the device. Only signing in and buying Pro need the network, and only once.</p>
+      </details>
+      <details>
+        <summary>Do I need an account?</summary>
+        <p>One tap with Google — or Apple on iOS — before the trial starts. It exists so the subscription and your profile can follow you to a new phone; your sets are not sent anywhere.</p>
+      </details>
+      <details>
+        <summary>What happens to my log if I delete the app?</summary>
+        <p>The local database goes with it. Export a backup from the app first — it is a plain JSON file you keep, and CSV for the sets. Account deletion is a request by email; see the <a href="privacy.html">privacy policy</a>.</p>
+      </details>
+      <details>
+        <summary>How do I cancel?</summary>
+        <p>Subscriptions are managed by Google Play or the App Store, so cancel in the store's subscriptions page. The app links straight to it from the Pro screen.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="index.html"><img src="icon.png" alt="">Zentis</a>
+    <div class="foot-links">
+      <a href="privacy.html">Privacy policy</a>
+      <a href="mailto:pinnintijayaprakash2003@gmail.com">pinnintijayaprakash2003@gmail.com</a>
+      <span>© 2026 Zentis</span>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>

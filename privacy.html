@@ -1,10 +1,157 @@
 <!DOCTYPE html>
-<html>
-<head><title>Privacy Policy — MyoMap</title></head>
-<body style="background:#09090B;color:#FAFAF9;font-family:sans-serif;padding:40px;max-width:700px;">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Zentis</title>
+<meta name="description" content="How Zentis handles your workout data, your sign-in account and your subscription.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#09090B">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --bg: #09090B;
+    --line: rgba(255, 255, 255, 0.08);
+    --ink: #FAFAF9;
+    --muted: #A1A1AA;
+    --brand: #10B981;
+    --brand-light: #34D399;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Inter, "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--brand-light); }
+  .wrap { width: min(760px, calc(100% - 48px)); margin: 0 auto; }
+  header { border-bottom: 1px solid var(--line); }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 20px; }
+  .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 700; font-size: 19px; text-decoration: none; letter-spacing: -0.01em; }
+  .brand img { width: 36px; height: 36px; border-radius: 10px; display: block; }
+  .nav a.back { color: var(--muted); font-size: 14px; text-decoration: none; }
+  .nav a.back:hover { color: var(--ink); }
+  main { padding: 64px 0 80px; }
+  h1 { font-size: clamp(30px, 4.6vw, 42px); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 12px; }
+  .updated { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+  .intro { color: #D4D4D8; font-size: 17px; margin: 26px 0 0; }
+  h2 { font-size: 20px; letter-spacing: -0.015em; margin: 46px 0 12px; }
+  h3 { font-size: 15px; letter-spacing: 0.02em; margin: 26px 0 6px; }
+  p, li { color: #C4C4CB; }
+  ul { padding-left: 20px; }
+  li { margin: 6px 0; }
+  strong { color: var(--ink); }
+  .callout {
+    border: 1px solid rgba(16, 185, 129, 0.28);
+    background: rgba(16, 185, 129, 0.07);
+    border-radius: 16px;
+    padding: 18px 22px;
+    margin: 28px 0;
+  }
+  .callout p { margin: 0; color: #D4D4D8; font-size: 15px; }
+  hr { border: 0; border-top: 1px solid var(--line); margin: 44px 0; }
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+  footer .inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="icon.png" alt="">Zentis</a>
+    <a class="back" href="index.html">← Back to the app</a>
+  </div>
+</header>
+
+<main class="wrap">
   <h1>Privacy Policy</h1>
-  <p>Last updated: November 2026</p>
-  <p>MyoMap stores your workout logs locally on your device. When you sign in with Google, we only collect your name, email address, and profile picture to sync your account preferences and subscription status.</p>
-  <p>We do not sell your personal data to third parties. To request data deletion, contact pinnintijayaprakash2003@gmail.com.</p>
+  <p class="updated">Last updated 28 November 2026 · applies to the Zentis app for Android and iOS</p>
+
+  <p class="intro">Zentis is a workout log that runs on your phone. Your workouts are not sent to us — they are stored on your device. This page explains the small amount of data that does leave the phone, who receives it, and how to get rid of it.</p>
+
+  <div class="callout">
+    <p><strong>In one line:</strong> your sets stay on your device. Signing in shares your name, email and profile picture with the sign-in provider, and the app store and RevenueCat handle your subscription. There are no analytics or advertising SDKs in Zentis.</p>
+  </div>
+
+  <h2>1. What stays on your device</h2>
+  <p>The app keeps its own database on your phone. That database holds:</p>
+  <ul>
+    <li>your workouts, sets, weights, reps, warm-ups and rest times;</li>
+    <li>your routines, templates and the sessions you have finished;</li>
+    <li>your streak, XP, rank and workout calendar;</li>
+    <li>your settings — units, rest length, reminder preferences;</li>
+    <li>the name, email address and profile photo you get from signing in, used to draw your profile.</li>
+  </ul>
+  <p>None of this is uploaded to a Zentis server. If you export a backup or CSV, the file goes wherever you send it yourself — nothing is sent automatically.</p>
+
+  <h2>2. What leaves the phone, and why</h2>
+
+  <h3>Signing in</h3>
+  <p>Zentis asks you to sign in before the free trial starts. You can use your Google account on Android and iOS, or your Apple account on iOS. The provider shares your <strong>name, email address and profile picture</strong> with the app; that information is shown on your profile and stored on the device.</p>
+  <p>Authentication is handled by <strong>Supabase</strong>, which receives your email address and the signed token from Google or Apple in order to confirm who you are. We do not set a Zentis password, and the app never sees your Google or Apple credentials.</p>
+
+  <h3>Your subscription</h3>
+  <p>Pro is sold through Google Play and the App Store. Payment is handled entirely by the store — <strong>we never receive your card number, billing address or any other payment detail.</strong></p>
+  <p>Purchase state is managed with <strong>RevenueCat</strong>, which receives an app user identifier, the product you bought and its renewal or expiry date so the app knows whether Pro is active. RevenueCat's own privacy notice is at <a href="https://www.revenuecat.com/privacy">revenuecat.com/privacy</a>.</p>
+
+  <h3>Notifications</h3>
+  <p>Rest-timer alerts and workout reminders are scheduled by the app on your device. They are not sent through a push server, and no notification content is transmitted anywhere.</p>
+
+  <h3>Share cards</h3>
+  <p>The session card Zentis can build for your stories is drawn on the phone and saved to your photo library only when you ask for it. Producing it uploads nothing.</p>
+
+  <h2>3. What we do not do</h2>
+  <ul>
+    <li>We do not sell or rent personal data. There is no data to sell on our side.</li>
+    <li>We do not use advertising networks or ad identifiers.</li>
+    <li>We do not run analytics, crash-tracking or session-recording SDKs.</li>
+    <li>We do not track you across other apps or websites.</li>
+    <li>We do not send marketing email.</li>
+  </ul>
+
+  <h2>4. Who processes data</h2>
+  <ul>
+    <li><strong>Google Sign-In</strong> — authentication on Android and iOS.</li>
+    <li><strong>Sign in with Apple</strong> — authentication on iOS.</li>
+    <li><strong>Supabase</strong> — verifies the sign-in token and hosts the authentication service.</li>
+    <li><strong>RevenueCat</strong> — keeps the subscription state in sync.</li>
+    <li><strong>Google Play / Apple App Store</strong> — processes payments and manages subscriptions.</li>
+  </ul>
+  <p>Each of these processes the minimum needed for its job, as described above.</p>
+
+  <h2>5. Keeping and deleting your data</h2>
+  <p><strong>On the device:</strong> your workout history is deleted when you uninstall the app or clear its storage. Because there is no server copy, uninstalling is a complete deletion of your training data — export a backup first if you want to keep it.</p>
+  <p><strong>Your account:</strong> to have the account record deleted, email <a href="mailto:pinnintijayaprakash2003@gmail.com?subject=Zentis%20account%20deletion">pinnintijayaprakash2003@gmail.com</a> from the address you signed in with, with the subject “Zentis account deletion”. Requests are actioned within 30 days. Deleting the account does not cancel a subscription — cancel that in Google Play or the App Store, otherwise the store will keep charging.</p>
+  <p><strong>Purchases:</strong> the store and RevenueCat keep purchase records for as long as tax and accounting rules require; that retention is theirs, not ours.</p>
+
+  <h2>6. Security</h2>
+  <p>The database sits inside the app's private storage, protected by the operating system's sandbox. Sign-in tokens are kept in the device keychain or keystore through the platform's secure storage, not in plain files. No app can promise perfect security, but Zentis keeps the surface small on purpose: there is no Zentis server holding a copy of your log.</p>
+
+  <h2>7. Children</h2>
+  <p>Zentis is not directed at children. It is intended for people aged 13 and over (16 and over in the EEA and the UK), and we do not knowingly collect data from anyone younger. If you believe a child has signed in, email us and the account record will be removed.</p>
+
+  <h2>8. Health information</h2>
+  <p>The app records what you lift. That is fitness information, not medical information, and Zentis is not a medical device. Nothing in the app is medical advice — see a professional before training through an injury.</p>
+
+  <h2>9. Changes to this policy</h2>
+  <p>If this policy changes, the new version replaces this page and the date at the top changes with it. Material changes will also be noted in the app's release notes.</p>
+
+  <hr>
+
+  <h2>Contact</h2>
+  <p>Questions about privacy, or a deletion request: <a href="mailto:pinnintijayaprakash2003@gmail.com">pinnintijayaprakash2003@gmail.com</a>.</p>
+</main>
+
+<footer>
+  <div class="wrap inner">
+    <span>© 2026 Zentis</span>
+    <a href="index.html">Back to the app</a>
+  </div>
+</footer>
+
 </body>
 </html>
